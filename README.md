@@ -19,9 +19,12 @@ port forwarding.
 ## Quick start
 
 ```sh
-# on the Mac (Go 1.27+; GOTOOLCHAIN=auto fetches it automatically)
-go install github.com/savvychez/ray/cmd/ray@latest
+# on the Mac: a prebuilt binary, into ~/.local/bin
+curl -fsSL https://ray.svv.sh/install.sh | sh
 ray serve
+
+# or from source (Go 1.27+; GOTOOLCHAIN=auto fetches it automatically)
+go install github.com/savvychez/ray/cmd/ray@latest
 ```
 
 The first run creates a persistent identity in `~/.config/ray/key.json` and

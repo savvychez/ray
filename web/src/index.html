@@ -59,6 +59,7 @@
         <button data-act="notify">Notify me about bob…</button>
         <button data-act="reconnect">Reconnect</button>
         <button data-act="diag">Diagnostics</button>
+        <button data-act="install">Set up ray on a Mac</button>
       </div>
     </header>
 
@@ -71,7 +72,7 @@
         <img src="icon.svg" alt="" width="64" height="64">
         <h1>Pair with your Mac</h1>
         <ol>
-          <li>On the Mac running cmux, run <code>ray serve</code>.</li>
+          <li>On the Mac running cmux, run <code>ray serve</code>. <a href="#" class="install-link">Don't have it?</a></li>
           <li>Scan the QR code it prints with your phone's camera.</li>
           <li>Add this page to your home screen for the app experience.</li>
         </ol>
@@ -126,6 +127,16 @@
       </form>
     </footer>
   </main>
+</div>
+
+<div id="install" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-label="Set up ray on your Mac">
+    <strong>Set up ray on your Mac</strong>
+    <p class="muted small">In Terminal on the Mac that runs cmux:</p>
+    <div class="cmd"><code id="install-cmd"></code><button id="install-copy">Copy</button></div>
+    <p class="muted small">Then run <code>ray serve</code> from a cmux terminal and scan the QR code it prints.</p>
+    <button id="install-close" class="sheet-close">Done</button>
+  </div>
 </div>
 
 <div id="diag" class="diag" hidden role="dialog" aria-label="Diagnostics">

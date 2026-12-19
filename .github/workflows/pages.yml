@@ -23,6 +23,8 @@ jobs:
         with:
           go-version-file: go.mod
       - run: ./web/build.sh
+      # The ray daemon, downloadable from the site (install.sh + dl/).
+      - run: ./web/build-dl.sh
       # Ship only the gzipped wasm; Pages caps files at 100 MB and doesn't
       # compress .wasm anyway.
       - run: rm web/dist/ray.wasm
