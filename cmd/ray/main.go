@@ -41,8 +41,9 @@ import (
 	"github.com/savvychez/ray/internal/server"
 )
 
-// DefaultAppURL is where the PWA is published (GitHub Pages).
-const DefaultAppURL = "https://savvychez.github.io/ray/"
+// DefaultAppURL is where the PWA is published (GitHub Pages, on a custom
+// domain; savvychez.github.io/ray redirects there).
+const DefaultAppURL = "https://ray.svv.sh/"
 
 // rayPort is the tunneled TCP port the ray protocol listens on.
 const rayPort = 1
