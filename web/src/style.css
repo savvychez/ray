@@ -301,3 +301,15 @@ a { color: var(--accent); }
 @media (max-width: 560px) { .bob-status .task { display: none; } }
 .bobmark { flex: none; display: grid; place-items: center; color: var(--accent); }
 .bobmark .glyph { width: 16px; height: 16px; color: var(--accent); }
+
+/* Install sheet */
+.install-link { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sheet-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); }
+.sheet-backdrop[hidden] { display: none; }
+.sheet { width: 100%; max-width: 460px; background: var(--bg-elev); border: 1px solid var(--line); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.sheet p { margin: 0; line-height: 1.5; }
+.sheet code { font-family: var(--mono); font-size: 12.5px; word-break: break-all; }
+.sheet .cmd { display: flex; align-items: center; gap: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 10px 12px; }
+.sheet .cmd code { flex: 1; user-select: all; -webkit-user-select: all; }
+.sheet .cmd button, .sheet-close { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg-elev); font-size: 14px; }
+.sheet-close { align-self: flex-end; }

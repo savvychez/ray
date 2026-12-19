@@ -40,7 +40,10 @@ self.addEventListener("fetch", (e) => {
       const hit = await c.match(e.request, { ignoreSearch: true });
       if (hit) return hit;
       const resp = await fetch(e.request);
-      if (resp.ok && url.pathname.startsWith(new URL("./", location).pathname)) c.put(e.request, resp.clone());
+      // Downloads (the ray daemon, its installer) aren't part of the app.
+      const base = new URL("./", location).pathname;
+      const isDownload = url.pathname.startsWith(base + "dl/") || url.pathname === base + "install.sh";
+      if (resp.ok && url.pathname.startsWith(base) && !isDownload) c.put(e.request, resp.clone());
       return resp;
     }),
   );

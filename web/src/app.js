@@ -1228,6 +1228,7 @@ $("opts-menu").addEventListener("click", async (e) => {
   if (act === "reconnect") ui.link?.retry("reconnecting");
   if (act === "diag") return showDiagnostics();
   if (act === "notify") return toggleNotifications();
+  if (act === "install") return showInstall();
   if (act === "focus" && ui.sel) {
     try { await ui.link?.request({ t: "focus", ws: ui.sel.ws, sf: ui.sel.sf }); } catch (err) { showBanner(err.message, "err"); }
   }
@@ -1258,6 +1259,25 @@ window.addEventListener("hashchange", () => {
 });
 
 // ---------- diagnostics panel ----------
+
+// The install sheet: how to get the ray daemon onto a Mac, for when there's
+// nothing to connect to yet. The installer is served next to the app.
+function showInstall() {
+  $("install-cmd").textContent = `curl -fsSL ${new URL("install.sh", location.href.split("#")[0].split("?")[0]).href} | sh`;
+  $("install-copy").textContent = "Copy";
+  $("install").hidden = false;
+}
+for (const a of document.querySelectorAll(".install-link")) a.addEventListener("click", (e) => { e.preventDefault(); showInstall(); });
+$("install-close").onclick = () => { $("install").hidden = true; };
+$("install").addEventListener("click", (e) => { if (e.target === $("install")) $("install").hidden = true; });
+$("install-copy").onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($("install-cmd").textContent);
+    $("install-copy").textContent = "Copied";
+  } catch {
+    $("install-copy").textContent = "Select it";
+  }
+};
 
 function showDiagnostics() {
   const panel = $("diag");
